@@ -177,23 +177,23 @@ button.btn:disabled{opacity:.55;cursor:default}
 .thumb .band i span{position:absolute;left:50%;top:38%;width:44%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:1.5px solid var(--line);background:var(--band)}
 .thumb .band{height:22%;background:var(--band)}
 
-#sm{margin-top:18px}
-#sm .box{border:1.5px solid var(--line);border-radius:10px;padding:14px;background:var(--surface);max-width:640px}
-#sm label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
-#sm textarea,#sm select,#sm input[type=datetime-local]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;box-sizing:border-box}
-#sm textarea{min-height:150px;resize:vertical}
-#sm .cnt{font-size:12.5px;color:var(--muted);text-align:end;margin-top:2px}
-#sm .opt{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0}
-#sm .opt label{display:flex;align-items:center;gap:6px;font-weight:500;margin:0}
-#sm .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-#sm button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:10px 14px;border:1.5px solid var(--accent);background:var(--accent);color:#fff}
-#sm button.ghost{background:transparent;color:var(--accent)}
-#sm button:disabled{opacity:.5;cursor:default}
-#sm :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#sm .pvbox{margin-top:12px;border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
-#sm .pvbox pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:6px 0 0}
-#sm .st{font-size:13px;color:var(--muted);min-height:1.4em;margin:10px 0 0}
-#sm .st.err{color:var(--danger)}
+#sm,#pp{margin-top:18px}
+#sm .box,#pp .box{border:1.5px solid var(--line);border-radius:10px;padding:14px;background:var(--surface);max-width:640px}
+#sm label,#pp label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+#sm textarea,#sm select,#sm input[type=datetime-local],#pp textarea,#sm select,#sm input[type=datetime-local]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;box-sizing:border-box}
+#sm textarea,#pp textarea{min-height:150px;resize:vertical}
+#sm .cnt,#pp .cnt{font-size:12.5px;color:var(--muted);text-align:end;margin-top:2px}
+#sm .opt,#pp .opt{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0}
+#sm .opt label,#pp .opt label{display:flex;align-items:center;gap:6px;font-weight:500;margin:0}
+#sm .row,#pp .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#sm button,#pp button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:10px 14px;border:1.5px solid var(--accent);background:var(--accent);color:#fff}
+#sm button.ghost,#pp button.ghost{background:transparent;color:var(--accent)}
+#sm button:disabled,#pp button:disabled{opacity:.5;cursor:default}
+#sm :focus-visible,#pp :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#sm .pvbox,#pp .pvbox{margin-top:12px;border:1.5px dashed var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+#sm .pvbox pre,#pp .pvbox pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:6px 0 0}
+#sm .st,#pp .st{font-size:13px;color:var(--muted);min-height:1.4em;margin:10px 0 0}
+#sm .st.err,#pp .st.err{color:var(--danger)}
 .smbar{margin:14px 0 0}
 .smbar button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:9px 14px;border:1.5px solid var(--accent);background:transparent;color:var(--accent)}
 
@@ -222,7 +222,7 @@ body.ykopen #stb{bottom:340px}
 <div class="wrap">
 <header class="top"><h1>Poster Studio</h1><div class="org" dir="rtl">בית המדרש דברי יואל</div><button id="so" type="button" hidden style="margin-inline-start:12px;font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:7px 12px;border:1.5px solid var(--accent);background:transparent;color:var(--accent)">Sign out</button></header>
 
-<div class="smbar"><button id="smOpen" type="button">Send a text message</button></div>
+<div class="smbar"><button id="smOpen" type="button">Send a text message</button> <button id="ppOpen" type="button">People</button></div>
 
 <h2>Your posters</h2>
 <div class="grid" id="grid"></div>
@@ -243,6 +243,23 @@ body.ykopen #stb{bottom:340px}
 </div>
 <p class="st" id="smSt" role="status"></p>
 <p class="st"><a id="smLog" href="https://dashboard.evant.app/app/messages" target="_blank" rel="noopener" hidden style="color:var(--accent);font-weight:600">See delivery in Evant</a></p>
+</div></section>
+<section id="pp" hidden><h2>People</h2>
+<div class="box">
+<label for="ppQ">Search members</label>
+<input id="ppQ" type="search" dir="auto" placeholder="Name or phone" autocomplete="off" style="width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;box-sizing:border-box">
+<div class="cnt" style="text-align:start" id="ppCnt"></div>
+<div id="ppList" style="margin-top:6px"></div>
+<div class="row"><button id="ppMore" type="button" class="ghost" hidden>Show more</button></div>
+<h3 style="margin:20px 0 0;font-size:16px">Add one person</h3>
+<label for="ppN">Name</label><input id="ppN" type="text" dir="auto" autocomplete="off" style="width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;box-sizing:border-box">
+<label for="ppP">Phone</label><input id="ppP" type="tel" inputmode="tel" autocomplete="off" placeholder="845 555 1234" style="width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;box-sizing:border-box">
+<div class="row"><button id="ppAdd1" type="button">Add</button></div>
+<h3 style="margin:20px 0 0;font-size:16px">Add many</h3>
+<label for="ppT">One person per line: name, phone</label>
+<textarea id="ppT" dir="auto" placeholder="Moshe Klein, 845 555 1234&#10;Yanky Gruber, 718 555 9876" style="min-height:120px"></textarea>
+<div class="row"><button id="ppAddN" type="button">Add all</button><button id="ppClose" type="button" class="ghost">Close</button></div>
+<p class="st" id="ppSt" role="status"></p>
 </div></section>
 <section id="zm" hidden><h2>Shabbos times poster</h2>
 
@@ -444,7 +461,7 @@ res({w:im.naturalWidth,h:im.naturalHeight,cols:out.map(c=>'#'+c.map(v=>v.toStrin
 async function readIdeas(){pal=[];for(const f of ideas){const r=await colorsOf(f);if(r)pal.push(r)}drawIdeas()}
 $('fIdea').onchange=e=>{const max=imgLim?imgLim.maxCount:3;let n=0;for(const f of e.target.files){if(ideas.length>=max){n++;continue}ideas.push(f)}e.target.value='';$('ideaHint').className='status'+(n?' err':'');if(n)$('ideaHint').textContent=`Only ${max} pictures can be used. The rest were left out.`;readIdeas()};
 function open_(m){
- mode=m;$('sm').hidden=true;$('zm').hidden=true;$('maker').hidden=false;
+ mode=m;$('sm').hidden=true;$('pp').hidden=true;$('zm').hidden=true;$('maker').hidden=false;
  $('actSame').setAttribute('aria-pressed',m==='same');$('actNew').setAttribute('aria-pressed',m==='new');
  $('mkTitle').textContent=m==='same'?'New layout, same look':'From scratch';
  $('mkHint').textContent=m==='same'?'Uses the Poster Studio header, colors and fonts. Pick a layout or let Claude choose.':'A new design with no connection to the other posters.';
@@ -488,7 +505,7 @@ function openEd(key){edKey=key;const p=PO[key];edVals={};for(const f of p.fields
  $('edh').textContent=TILES[p.idx][1];$('edcv').href=CANVAS+'#artboard-'+key;$('edcv').hidden=!!p.nocv;
  $('edform').innerHTML=p.fields.map(f=>`<div class="f"><label for="ed_${f.k}">${esc(f.l)}</label>${f.k==='sub'?`<select class="wkpick" data-wk="${f.k}"><option value="">Choose a week…</option>${WEEKS.map(w=>`<option value="${esc(edWk(w[1]))}">${esc(w[1])} · ${w[0]}</option>`).join('')}</select>`:''}${f.t==='area'?`<textarea id="ed_${f.k}" dir="rtl" data-k="${f.k}"></textarea>`:`<input id="ed_${f.k}" dir="rtl" data-k="${f.k}">`}</div>`).join('');
  for(const f of p.fields)$('ed_'+f.k).value=edVals[f.k];
- $('edst').textContent='';$('sm').hidden=true;$('zm').hidden=true;$('maker').hidden=true;$('ed').hidden=false;edRender();$('ed').scrollIntoView({behavior:'smooth',block:'start'})}
+ $('edst').textContent='';$('sm').hidden=true;$('pp').hidden=true;$('zm').hidden=true;$('maker').hidden=true;$('ed').hidden=false;edRender();$('ed').scrollIntoView({behavior:'smooth',block:'start'})}
 $('edform').addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('wkpick')&&t.value){const k=t.dataset.wk;edVals[k]=t.value;$('ed_'+k).value=t.value;edRender();t.value=''}});
 $('edform').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){edVals[k]=e.target.value;edRender()}});
 $('edrs').onclick=()=>{try{localStorage.removeItem('ed-'+edKey)}catch(e){}openEd(edKey)};
@@ -498,7 +515,7 @@ let edDls;$('edpdf').onclick=async()=>{const st=$('edst');try{if(edDls===undefin
  st.className='st';st.textContent='Making the PDF…';const pdf=await window.makePdf(edHtml);const nm=(edVals.name||edVals.company||edVals.title||PO[edKey].title).replace(/[^\w\u0590-\u05ff]+/g,' ').trim()||'poster';
  await edDls.save({filename:edKey.toLowerCase()+'-'+nm+'.pdf',data:pdf});st.textContent='Saved.'}catch(e){if(e&&e.code==='declined'){st.textContent=''}else{st.className='st err';st.textContent='Could not make the PDF.'}}};
 window.addEventListener('resize',()=>{if(!$('ed').hidden)edFit()});
-function openZm(){$('sm').hidden=true;$('ed').hidden=true;$('maker').hidden=true;$('actSame').setAttribute('aria-pressed','false');$('actNew').setAttribute('aria-pressed','false');$('zm').hidden=false;$('zm').scrollIntoView({behavior:'smooth',block:'start'});window.dispatchEvent(new Event('resize'))}
+function openZm(){$('sm').hidden=true;$('pp').hidden=true;$('ed').hidden=true;$('maker').hidden=true;$('actSame').setAttribute('aria-pressed','false');$('actNew').setAttribute('aria-pressed','false');$('zm').hidden=false;$('zm').scrollIntoView({behavior:'smooth',block:'start'});window.dispatchEvent(new Event('resize'))}
 $('actSame').onclick=()=>open_('same');$('actNew').onclick=()=>open_('new');
 function prompt_(){
  const itx=$('fIdeaTxt').value.trim();
@@ -740,11 +757,11 @@ $$('smAud').addEventListener('change',()=>{sync();say(aud()==='me'?'Test: goes o
 msg.addEventListener('input',sync);
 document.querySelectorAll('input[name=smWhen]').forEach(r=>r.addEventListener('change',sync));
 $$('smAt').addEventListener('input',reset);
-$$('smOpen').onclick=()=>{$$('zm').hidden=true;$$('ed').hidden=true;$$('maker').hidden=true;$$('sm').hidden=false;
+$$('smOpen').onclick=()=>{$$('pp').hidden=true;$$('zm').hidden=true;$$('ed').hidden=true;$$('maker').hidden=true;$$('sm').hidden=false;
  const d=new Date(Date.now()+864e5);d.setMinutes(0,0,0);const z=n=>String(n).padStart(2,'0');
  if(!$$('smAt').value)$$('smAt').value=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T18:00';
  $$('sm').scrollIntoView({behavior:'smooth',block:'start'});msg.focus()};
-$$('smClose').onclick=()=>{$$('sm').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};
+$$('smClose').onclick=()=>{$$('sm').hidden=true;$('pp').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};
 $$('smBack').onclick=()=>{reset();say('');msg.focus()};
 $$('smPrev').onclick=async()=>{
  if(busy)return;const o=input();
@@ -804,6 +821,68 @@ tg.onclick=()=>show(true);
 (function(){
 STY.wire(document.getElementById('fr'),()=>'zm',()=>{html=STY.apply(build(),'zm')},()=>render());
 STY.wire(document.getElementById('edfr'),()=>'ed-'+edKey,()=>{edHtml=STY.apply(edBuild(),'ed-'+edKey)},()=>edRender());
+})();
+
+(function(){
+const $$=id=>document.getElementById(id);
+let mcp=null,page=1,q='',busy=false,timer=null;
+const st=$$('ppSt');
+function say(t,err){st.textContent=t||'';st.className='st'+(err?' err':'')}
+async function call(tool,input){
+ if(!mcp)mcp=await claude.use('mcp');
+ if(!mcp)throw new Error('This needs the sign-in website.');
+ const r=await mcp.callTool('',tool,input);let p=r&&r.payload!==undefined?r.payload:r;
+ if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}
+ if(!p||p.success===false)throw new Error((p&&(p.error||p.message))||'Something went wrong.');
+ return p}
+function row(u){
+ const d=document.createElement('div');d.style.cssText='display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)';
+ const t=document.createElement('div');t.style.cssText='min-width:0;overflow:hidden';
+ const n=document.createElement('div');n.dir='auto';n.style.fontWeight='600';n.textContent=u.name||'(no name)';
+ const ph=document.createElement('div');ph.dir='ltr';ph.style.cssText='font-size:13px;color:var(--muted)';ph.textContent=u.phone_number||'';
+ t.appendChild(n);t.appendChild(ph);
+ const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='Delete';b.style.flex='none';
+ const box=document.createElement('div');box.style.cssText='display:flex;gap:6px;flex:none';box.appendChild(b);
+ b.onclick=()=>{box.textContent='';
+  const y=document.createElement('button');y.type='button';y.textContent='Delete '+(u.name||'this person')+'?';y.style.background='#a02020';y.style.borderColor='#a02020';
+  const c=document.createElement('button');c.type='button';c.className='ghost';c.textContent='Cancel';
+  c.onclick=()=>{box.textContent='';box.appendChild(b)};
+  y.onclick=async()=>{y.disabled=true;try{await call('delete_person',{user_id:u.id});d.remove();say('Deleted '+(u.name||'')+'.');load(true)}catch(e){say('Not deleted: '+e.message,true);box.textContent='';box.appendChild(b)}};
+  box.appendChild(y);box.appendChild(c)};
+ d.appendChild(t);d.appendChild(box);return d}
+async function load(fresh){
+ if(busy)return;busy=true;
+ try{if(fresh){page=1;$$('ppList').textContent=''}
+  const p=await call('list_people',{q,page});
+  p.items.forEach(u=>$$('ppList').appendChild(row(u)));
+  $$('ppCnt').textContent=(p.total!=null?p.total+' members':'')+(q?' match':'');
+  $$('ppMore').hidden=!p.has_next}
+ catch(e){say(e.message,true)}
+ finally{busy=false}}
+$$('ppMore').onclick=()=>{page++;load(false)};
+$$('ppQ').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{q=$$('ppQ').value.trim();load(true)},350)});
+function report(r){
+ const parts=[];if(r.added.length)parts.push('Added '+r.added.length);if(r.skipped.length)parts.push(r.skipped.length+' already in Evant');
+ if(r.failed.length)parts.push(r.failed.length+' not added: '+r.failed.map(f=>f.line+' ('+f.reason+')').join('; '));
+ say(parts.join('. ')+'.',r.failed.length>0)}
+async function addMany(list){
+ if(!list.length){say('Nothing to add.',true);return}
+ say('Adding…');
+ try{const r=await call('add_people',{people:list});report(r);load(true);return r}
+ catch(e){say('Not added: '+e.message,true)}}
+$$('ppAdd1').onclick=async()=>{
+ const name=$$('ppN').value.trim(),phone=$$('ppP').value.trim();
+ if(!name||!phone){say('Type a name and a phone number.',true);return}
+ const r=await addMany([{name,phone}]);if(r&&!r.failed.length){$$('ppN').value='';$$('ppP').value=''}};
+$$('ppAddN').onclick=async()=>{
+ const list=[];
+ $$('ppT').value.split(/\r?\n/).forEach(line=>{line=line.trim();if(!line)return;
+  const m=/^(.*?)[\s,;\t]*(\+?[\d][\d\s().\-]{8,}\d)\s*$/.exec(line);
+  if(m)list.push({name:m[1].replace(/[,;\t]+$/,'').trim(),phone:m[2]});else list.push({name:line,phone:''})});
+ const r=await addMany(list);if(r&&!r.failed.length)$$('ppT').value=''};
+$$('ppOpen').onclick=()=>{['zm','ed','maker','sm'].forEach(i=>{const e=$$(i);if(e)e.hidden=true});
+ $$('pp').hidden=false;$$('pp').scrollIntoView({behavior:'smooth',block:'start'});say('');q='';$$('ppQ').value='';load(true)};
+$$('ppClose').onclick=()=>{$$('pp').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};
 })();
 </script>
 
